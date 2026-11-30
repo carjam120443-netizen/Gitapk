@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T13:24:30.769257+00:00",
+  "generatedAt": "2026-11-30T15:27:21.071513+00:00",
   "apps": [
     {
       "id": "breezy-weather",
@@ -177,11 +177,11 @@
       "description": "An ad-free, open-source YouTube client for Android.",
       "category": "Video",
       "license": "GPL-3.0",
-      "version": "v3.004",
-      "apk": "https://github.com/SkyTubeTeam/SkyTube/releases/download/v3.004/SkyTube-Extra-3.004.apk",
-      "sha256": "69c19d693b905a072798e0bafe865ea4c64bf23524ff40d70ce9723a2a7048a6",
+      "version": "v3.005",
+      "apk": "https://github.com/SkyTubeTeam/SkyTube/releases/download/v3.005/SkyTube-Extra-3.005.apk",
+      "sha256": "7a7606bb68661da65fa0262601711babdb2ed90dca864bcde12a40c4b0d60243",
       "repository": "https://github.com/SkyTubeTeam/SkyTube",
-      "release": "https://github.com/SkyTubeTeam/SkyTube/releases/tag/v3.004",
+      "release": "https://github.com/SkyTubeTeam/SkyTube/releases/tag/v3.005",
       "sourceType": "github"
     },
     {
