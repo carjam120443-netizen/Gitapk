@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T15:27:21.071513+00:00",
+  "generatedAt": "2026-12-01T22:38:18.902238+00:00",
   "apps": [
     {
       "id": "breezy-weather",
@@ -79,11 +79,11 @@
       "description": "An open-source email client for Android.",
       "category": "Communication",
       "license": "Apache-2.0",
-      "version": "K9MAIL_25_0",
-      "apk": "https://github.com/thunderbird/thunderbird-android/releases/download/K9MAIL_25_0/k9mail-25.0.apk",
-      "sha256": "b585b59b6b1f53f23cef5eab33ef80d1d5bd3581fa8e78acc064c33a23ec8df9",
+      "version": "THUNDERBIRD_26_0",
+      "apk": "https://github.com/thunderbird/thunderbird-android/releases/download/THUNDERBIRD_26_0/thunderbird-26.0.apk",
+      "sha256": "149a0c796d9c7eacb0d12d6536c1661be4f81d191fac51767aabb7f503b6ac44",
       "repository": "https://github.com/thunderbird/thunderbird-android",
-      "release": "https://github.com/thunderbird/thunderbird-android/releases/tag/K9MAIL_25_0",
+      "release": "https://github.com/thunderbird/thunderbird-android/releases/tag/THUNDERBIRD_26_0",
       "sourceType": "github"
     },
     {
