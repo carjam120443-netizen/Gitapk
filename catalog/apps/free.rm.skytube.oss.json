@@ -5,10 +5,10 @@
   "description": "An ad-free, open-source YouTube client for Android.",
   "category": "Video",
   "license": "GPL-3.0",
-  "version": "v3.005",
-  "apk": "https://github.com/SkyTubeTeam/SkyTube/releases/download/v3.005/SkyTube-Extra-3.005.apk",
-  "sha256": "7a7606bb68661da65fa0262601711babdb2ed90dca864bcde12a40c4b0d60243",
+  "version": "v3.006",
+  "apk": "https://github.com/SkyTubeTeam/SkyTube/releases/download/v3.006/SkyTube-Extra-3.006.apk",
+  "sha256": "72502f4aec1ec0acd6aabee354f643cb2d103d613d95562d8e22ef02436053da",
   "repository": "https://github.com/SkyTubeTeam/SkyTube",
-  "release": "https://github.com/SkyTubeTeam/SkyTube/releases/tag/v3.005",
+  "release": "https://github.com/SkyTubeTeam/SkyTube/releases/tag/v3.006",
   "sourceType": "github"
 }
