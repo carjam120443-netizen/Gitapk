@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T00:22:46.439393+00:00",
+  "generatedAt": "2026-12-16T15:24:31.775809+00:00",
   "apps": [
     {
       "id": "breezy-weather",
@@ -9,11 +9,11 @@
       "description": "A privacy-friendly open-source weather app.",
       "category": "Weather",
       "license": "GPL-3.0-or-later",
-      "version": "v6.2.2",
-      "apk": "https://github.com/breezy-weather/breezy-weather/releases/download/v6.2.2/breezy-weather-arm64-v8a-v6.2.2_standard.apk",
-      "sha256": "829175ceb23d0e539f99b27d22ff10e06ba8d446ac070b28585a36316fd295d5",
+      "version": "v6.2.3",
+      "apk": "https://github.com/breezy-weather/breezy-weather/releases/download/v6.2.3/breezy-weather-arm64-v8a-v6.2.3_standard.apk",
+      "sha256": "3487aa8388eb344e3c95df59cf10729357c4bf6d8a4be8b98b7219df1a3994fb",
       "repository": "https://github.com/breezy-weather/breezy-weather",
-      "release": "https://github.com/breezy-weather/breezy-weather/releases/tag/v6.2.2",
+      "release": "https://github.com/breezy-weather/breezy-weather/releases/tag/v6.2.3",
       "sourceType": "github"
     },
     {
