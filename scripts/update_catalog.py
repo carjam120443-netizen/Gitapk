@@ -116,6 +116,21 @@ def github_apps(sources):
     return apps
 
 
+def fdroid_icon_url(repo, package):
+    """Read the localized icon path supplied by an F-Droid v2 index."""
+    package_metadata = package.get("metadata", package)
+    icon = package_metadata.get("icon")
+    if isinstance(icon, dict):
+        icon = icon.get("en-US") or icon.get("en") or next(iter(icon.values()), None)
+    if isinstance(icon, dict):
+        icon = icon.get("name")
+    if not isinstance(icon, str) or not icon:
+        return ""
+    if icon.startswith(("https://", "http://")):
+        return icon
+    return repo["url"].rstrip("/") + "/" + icon.lstrip("/")
+
+
 def fdroid_apps(repositories):
     apps = []
     for repo in repositories:
@@ -147,7 +162,8 @@ def fdroid_apps(repositories):
                     "sha256": latest.get("hash", ""),
                     "repository": repo["url"],
                     "sourceType": "fdroid",
-                    "sourceRepository": repo["id"]
+                    "sourceRepository": repo["id"],
+                    "iconUrl": fdroid_icon_url(repo, metadata)
                 }
                 filename = f"fdroid-{repo['id']}-{package_id}.json".replace("/", "-")
                 (APPS / filename).write_text(json.dumps(app, indent=2) + "\n", encoding="utf-8")
