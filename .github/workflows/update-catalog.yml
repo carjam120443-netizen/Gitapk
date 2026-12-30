@@ -33,6 +33,8 @@ jobs:
           python-version: '3.x'
 
       - name: Update catalog from GitHub releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/update_catalog.py
 
       - name: Validate catalog
