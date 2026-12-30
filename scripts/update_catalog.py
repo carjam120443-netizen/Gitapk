@@ -3,6 +3,8 @@
 
 import hashlib
 import json
+import os
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,11 +14,19 @@ SOURCES = ROOT / "catalog" / "sources.json"
 REPOSITORIES = ROOT / "catalog" / "repositories.json"
 APPS = ROOT / "catalog" / "apps"
 CATALOG = ROOT / "catalog" / "catalog.json"
-GITHUB_API = "https://api.github.com/repos/{}/releases/latest"
+GITHUB_API = "https://api.github.com/repos/{}"
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+
+
+def github_headers():
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "GitAPK-Catalog"}
+    if GITHUB_TOKEN:
+        headers["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+    return headers
 
 
 def get_json(url):
-    request = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "GitAPK-Catalog"})
+    request = urllib.request.Request(url, headers=github_headers())
     with urllib.request.urlopen(request, timeout=60) as response:
         return json.load(response)
 
@@ -33,11 +43,55 @@ def download_hash(url):
     return digest.hexdigest()
 
 
+def github_icon_url(repository):
+    """Find a real raster launcher icon in the upstream repository."""
+    try:
+        repo = get_json(GITHUB_API.format(repository))
+        branch = repo.get("default_branch") or "main"
+        tree_url = GITHUB_API.format(repository) + "/git/trees/" + urllib.parse.quote(branch, safe="") + "?recursive=1"
+        tree = get_json(tree_url)
+        candidates = []
+        for item in tree.get("tree", []):
+            path = item.get("path", "")
+            lower = path.lower()
+            if item.get("type") != "blob" or not lower.endswith((".png", ".webp", ".jpg", ".jpeg")):
+                continue
+            filename = lower.rsplit("/", 1)[-1]
+            if not any(token in filename for token in ("ic_launcher", "launcher_icon", "app_icon", "icon")):
+                continue
+            if any(part in lower for part in ("/test/", "/tests/", "/example/", "/preview/")):
+                continue
+            score = 0
+            if "/mipmap-xxxhdpi/" in lower:
+                score += 100
+            elif "/mipmap-xxhdpi/" in lower:
+                score += 90
+            elif "/mipmap-xhdpi/" in lower:
+                score += 80
+            elif "/mipmap-hdpi/" in lower:
+                score += 70
+            elif "/mipmap-mdpi/" in lower:
+                score += 60
+            if "ic_launcher" in filename:
+                score += 30
+            if filename.endswith(".png"):
+                score += 5
+            candidates.append((score, path))
+        if not candidates:
+            return ""
+        candidates.sort(reverse=True)
+        path = urllib.parse.quote(candidates[0][1], safe="/")
+        return f"https://raw.githubusercontent.com/{repository}/{urllib.parse.quote(branch, safe='')}/{path}"
+    except Exception as exc:
+        print(f"Icon lookup skipped for {repository}: {exc}")
+        return ""
+
+
 def github_apps(sources):
     apps = []
     for source in sources:
         try:
-            release = get_json(GITHUB_API.format(source["repository"]))
+            release = get_json(GITHUB_API.format(source["repository"]) + "/releases/latest")
             assets = [a for a in release.get("assets", []) if a.get("name", "").lower().endswith(".apk")]
             if not assets:
                 print(f"Skipping {source['name']}: latest release has no APK")
@@ -51,7 +105,8 @@ def github_apps(sources):
                 "version": release.get("tag_name") or release.get("name") or "unknown",
                 "apk": apk_url, "sha256": download_hash(apk_url),
                 "repository": "https://github.com/" + source["repository"],
-                "release": release.get("html_url", ""), "sourceType": "github"
+                "release": release.get("html_url", ""), "sourceType": "github",
+                "iconUrl": github_icon_url(source["repository"])
             }
             (APPS / f"{source['id']}.json").write_text(json.dumps(app, indent=2) + "\n", encoding="utf-8")
             apps.append(app)
