@@ -5,10 +5,10 @@
   "description": "A lightweight YouTube client for Android.",
   "category": "Video",
   "license": "GPL-3.0-or-later",
-  "version": "v0.29.3",
-  "apk": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk",
-  "sha256": "0ab2b9b5103bd3173cb4540f9a2fe660d93a44ac17254e7d13b26d1d8f012192",
+  "version": "v0.29.4",
+  "apk": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.4/NewPipe_v0.29.4.apk",
+  "sha256": "def06224f5d0fbd8381e99bf5099dc2d8981fd358c91ea320834abc46538e0c6",
   "repository": "https://github.com/TeamNewPipe/NewPipe",
-  "release": "https://github.com/TeamNewPipe/NewPipe/releases/tag/v0.29.3",
+  "release": "https://github.com/TeamNewPipe/NewPipe/releases/tag/v0.29.4",
   "sourceType": "github"
 }
